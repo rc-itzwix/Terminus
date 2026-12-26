@@ -1186,7 +1186,10 @@ static void KSLideLogToContext(void *opaque, const char *message) {
     uint32_t sourceSubtype = Read32(data, 8);
     if (Read32(data, 0) != 0xbeefface || Read32(data, 4) != 0x80 ||
         !_profile->hwxCPUSubtype ||
-        (sourceSubtype != 7 && sourceSubtype != _profile->hwxCPUSubtype)) {
+        // Subtype 3 (H12), 7 (H16) and 11 (H18) carriers are retargeted to
+        // the running ANE; any other source must already be native.
+        (sourceSubtype != 3 && sourceSubtype != 7 && sourceSubtype != 11 &&
+         sourceSubtype != _profile->hwxCPUSubtype)) {
         [self fail:[NSString stringWithFormat:@"template %@ header mismatch", name]
               code:10 error:error];
         return nil;
