@@ -1,0 +1,98 @@
+{
+  "addresses": {
+    "bulk_read_ack_control_base": "0xfffffff00aed0118",
+    "bulk_read_ack_data_base": "0xfffffff00af5d7f0",
+    "bulk_read_control_base": "0xfffffff00aed01e0",
+    "bulk_read_data_base": "0xfffffff00af5d8ec",
+    "host_vm_info64_control_base": "0xfffffff00aed00f0",
+    "host_vm_info64_data_base": "0xfffffff00af5d650",
+    "host_vm_info64_size": "0x1a0",
+    "image_size": "0x40cc000",
+    "scratch_base": "0xfffffff00af9d000",
+    "scratch_size": "0x3000",
+    "static_kernel_base": "0xfffffff00700c000",
+    "text_exec_base": "0xfffffff00a388000",
+    "text_exec_probe_size": "0x100000",
+    "trace_ring_base": "0xfffffff00b098c70",
+    "trace_ring_counter": "0xfffffff00b0b0c70"
+  },
+  "ane_interface": "com.apple.driver.AppleH11ANEInterface",
+  "build": "24A446",
+  "evidence": {
+    "ane_planar_assignment_array_offset": "0x2c",
+    "ane_planar_assignment_store": "0xfffffff008a0376c",
+    "ane_planar_consumer": "0xfffffff0089ed880",
+    "ane_planar_helper": "0xfffffff008a04bf0",
+    "ane_planar_immediate_caller": "0xfffffff008a0376c",
+    "ane_planar_immediate_stack_frame_size": "0x2b0",
+    "ane_planar_output_stack_offset": "0xd0",
+    "ane_read_context_register": "x19",
+    "ane_read_post_object_link_offset": "0x2710",
+    "ane_read_result_register": "x26",
+    "ane_read_result_slot": "0x200",
+    "ane_read_result_planes": [
+      237,
+      238
+    ],
+    "bulk_flavor_3_table_index": 7,
+    "bulk_flavor_5_table_index": 2,
+    "graphics_data_base": "0xfffffff00b094248",
+    "graphics_data_size": "0x1ca48",
+    "host_cache_counts": {
+      "bulk": 4,
+      "host_vm_info64": 104,
+      "read_ack": 12
+    },
+    "host_stats_signature": "0xfffffff00a3d0a28",
+    "host_stats_variant": "umull",
+    "hwx_cpu_subtype": 6,
+    "scratch_derivation": "final page-aligned 0x3000 bytes of the kernel __DATA linker padding before __BOOTDATA (no static references)",
+    "trace_counter_offset": "0x1ca28",
+    "trace_ring_offset": "0x4a28",
+    "write_max_saved_register": "x24",
+    "write_max_saved_register_offset": "0x270",
+    "write_max_sink_planes": [
+      93,
+      94
+    ]
+  },
+  "firmware": {
+    "ipsw_url": "https://updates.cdn-apple.com/2026FallFCS/8797a573-d5d1-47eb-9231-d3af255806bf/iPhone15,4_27.0.1_24A446_Restore.ipsw"
+  },
+  "kernel_sha256": "b508b34e17ded04ea54c51399bc486592fb75b8d4629b9bf0c30fbc36d0071b2",
+  "machine": "iPhone15,4",
+  "notes": [
+    "iPhone 15 (iPhone15,4, A16 / H15) on 27.0.1 (24A446). Statically derived with tools/offsetfinder2 (PR #6) from the exact 24A446 iPhone15,4 kernelcache, then runtime-validated on iPhone 15 hardware on 2026-12-26 (KASLR, kreadbuf, kwritebuf, KRW PROOF PASS, KRW_API PROBE PASS).",
+    "hwx_cpu_subtype 6 (arch h15, clone token h15g). The 24A446 AppleH11ANEInterface kext uses the same H18 carrier geometry as iPhone14,3/iPhone19,2 on this build: read result x26 at planes 237/238, write x24 at 93/94, post-object link offset 0x2710.",
+    "Carrier plan follows the runtime-validated iPhone14,3/24A446 row (same build, same H11 ANE kext family): read_template, write_max_template, write_exact6_template and zero_h18_template (zeroMapCount 2, planes 103/104 redirect and 105/106 sink), retargeted from source subtypes 7/7/7/11 to subtype 6. The native subtype-6 carriers from PR #6 (read_s6_template, zero_s6_template) are kept in resources/ but not selected: PR #20 reported zero_s6_template loads without storing on A16/24B5089g, and zero_s6_template has the single-pair shape that does not match the 24A446 kext zero geometry.",
+    "Capabilities 0xbff (TransientZeroWrite) matches the composed zero+max exact write route used by the H18 two-pair zero carrier.",
+    "Scratch is the final page-aligned 0x3000 bytes of the kernel __DATA linker padding before __BOOTDATA; no static references were found in the kernelcache.",
+    "Runtime validation on iPhone 15 confirmed the retargeted carrier plan: read_template, write_max_template, write_exact6_template and the subtype-11-to-6 zero_h18_template all loaded as hwx_subtype 6, the h18_zero_max exact write route (zero64 post-store-reject + write64_max) succeeded, and the scratch window resolved at base + slide (0xfffffff038881000 with slide 0x2d8e4000)."
+  ],
+  "runtime_validated": true,
+  "runtime_validation": {
+    "bulk": "not exercised: prefersBulkProof is false for this profile (not an H12 native read carrier)",
+    "capabilities": "0xbff",
+    "date": "2026-12-26",
+    "evidence_sha256": {
+      "session_log": "25899dfff53b36ab951396bf346cb5e69dafade0fa9488a971ee35464785430d"
+    },
+    "exact_restore": "relay_restore_mode=exact restore_issued=1 restore_verified=1 restored_saved=1 controls_rearmed=1",
+    "hwx_subtype": 6,
+    "kaslr": {
+      "base": "0xfffffff0348f0000",
+      "elapsed_ms": 1062,
+      "slide": "0x2d8e4000",
+      "status": "PASS"
+    },
+    "kread_oracle": "0xfffffff037c6c400 -> 0xd503201f14000a49 (KREAD PASS); kreadbuf 0x18 bytes at 0xfffffff038883810",
+    "kwrite": "KWRITE PASS 0xfffffff038883813 size=0xd unaligned=1 cross_qword=1 neighbors=preserved restore=exact elapsed_ms=97772",
+    "proof": "KRW PROOF PASS; KRW_API PROBE PASS",
+    "proof_total_ms": 97775,
+    "templates": "templates verified (read/write_max/write_exact/zero64) hwx_subtype=6",
+    "zero_route": "h18_zero_max (zero_h18_template, zeroMapCount 2), zero64 transport=post-store-reject"
+  },
+  "schema": 1,
+  "status": "runtime-validated",
+  "templates_validated": true
+}
