@@ -1,9 +1,28 @@
+```yaml
 workflows:
   ios-unsigned:
     name: Build Terminus Demo IPA
     instance_type: mac_mini_m2
     max_build_duration: 30
+
     scripts:
+      - name: Diagnose target profile
+        script: |
+          echo "=== CURRENT COMMIT ==="
+          git rev-parse HEAD
+
+          echo "=== TARGET PROFILE FILES ==="
+          find . -name 'target_profile.m' -print
+
+          echo "=== IPHONE15,4 PROFILE ==="
+          grep -n -A12 -B3 'iphone15,4-24A446' sources/krw/target_profile.m || true
+
+          echo "=== PROJECT REFERENCES ==="
+          grep -Rni 'target_profile.m' demo sources \
+            --include='*.pbxproj' \
+            --include='*.xcfilelist' \
+            --include='*.xcscheme' || true
+
       - name: Build unsigned app
         script: |
           xcodebuild \
@@ -18,10 +37,15 @@ workflows:
             DEVELOPMENT_TEAM="" \
             PROVISIONING_PROFILE_SPECIFIER="" \
             PRODUCT_BUNDLE_IDENTIFIER="com.hankooktech.messenger.iosdev"
+
       - name: Package IPA
         script: |
           mkdir -p Payload
           cp -r build/Build/Products/Release-iphoneos/*.app Payload/
           zip -qr Terminus_unsigned.ipa Payload
+
     artifacts:
       - Terminus_unsigned.ipa
+```
+
+После новой сборки открой лог шага **Diagnose target profile** и пришли его вывод. По нему проверим, какой файл реально находится в checkout Codemagic и видит ли его проект Xcode.
