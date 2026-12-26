@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 
 import hashlib
+import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -34,6 +35,7 @@ def main() -> None:
         ("iPhone12,3", "24B156"),
         ("iPhone12,8", "24B156"),
         ("iPhone12,8", "24A446"),
+        ("iPhone15,4", "24A446"),
         ("iPhone19,2", "24A446"),
         ("iPhone19,4", "24A94425"),
         ("iPhone19,4", "24C65"),
@@ -75,6 +77,11 @@ def main() -> None:
     assert "return UsesH12NativeReadCarrier(_profile);" in engine
     assert '#import "kaslr_slide.h"' in engine
     assert "kslide_resolve(" in engine
+    assert "sourceSubtype != 11" in engine
+    profile = json.loads(read(ROOT / "device_profiles" / "iphone15,4-24a446.json"))
+    assert profile["status"] == "runtime-validated"
+    assert profile["runtime_validated"] is True
+    assert "| iPhone 15 (`iPhone15,4`) | 27.0.1 | `24A446` |" in readme
     assert "https://x.com/ecc521" in readme
     assert "ecdsa521" not in readme
     assert "https://github.com/alfiecg24/libgrabkernel2" in readme
