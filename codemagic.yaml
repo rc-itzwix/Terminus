@@ -1,4 +1,3 @@
-```yaml
 workflows:
   ios-unsigned:
     name: Build Terminus Demo IPA
@@ -46,6 +45,3 @@ workflows:
 
     artifacts:
       - Terminus_unsigned.ipa
-```
-
-После новой сборки открой лог шага **Diagnose target profile** и пришли его вывод. По нему проверим, какой файл реально находится в checkout Codemagic и видит ли его проект Xcode.
